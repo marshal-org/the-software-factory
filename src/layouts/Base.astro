@@ -1,7 +1,7 @@
 ---
 const fm = Astro.props.frontmatter;
 const { title, description = 'A community guide to building a software factory with AI coding agents: a simulator, a playbook, a manifesto and stories from real teams.' } = fm ?? Astro.props;
-const { fullTitle, type = fm ? 'article' : 'website', author = fm?.author } = Astro.props;
+const { fullTitle, type = fm ? 'article' : 'website', author = fm?.author, extraLd } = Astro.props;
 const pageTitle = fullTitle ?? (title ? `${title} · The Software Factory` : 'The Software Factory');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
@@ -17,7 +17,7 @@ const linkedin = 'https://il.linkedin.com/in/ofirmakmal';
 const xAuthor = '@ofirmakmal';
 const xSite = '@marshalcodes';
 const marshalLogo = '/logos/marshal.svg';
-const nav = [['/lights-out/', 'Lights Out'], ['/manifesto/', 'Manifesto'], ['/playbook/', 'Playbook'], ['/journey/', 'Journey'], ['/stories/', 'Stories']];
+const nav = [['/lights-out/', 'Lights Out'], ['/manifesto/', 'Manifesto'], ['/playbook/', 'Playbook'], ['/journey/', 'Journey'], ['/stories/', 'Stories'], ['/glossary/', 'Glossary']];
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -45,7 +45,7 @@ const nav = [['/lights-out/', 'Lights Out'], ['/manifesto/', 'Manifesto'], ['/pl
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={ogImage}>
 {author && <meta name="author" content={author}>}
-<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(extraLd ? [ld, extraLd] : ld)}></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">

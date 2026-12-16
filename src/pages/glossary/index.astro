@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allTerms } from '../../glossary.js';
+const terms = allTerms(import.meta.glob('./*.md', { eager: true }));
+const url = new URL('/glossary/', Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'DefinedTermSet', '@id': url, name: 'The Software Factory glossary', url,
+  hasDefinedTerm: terms.map(t => ({ '@type': 'DefinedTerm', name: t.term, description: t.definition, url: t.url ? new URL(t.url, Astro.site).href : `${url}#${t.id}` })),
+};
+---
+<Base title="Glossary" fullTitle="Software factory glossary: AI coding agent terms in plain language" description={`${terms.length} terms for delivering software with AI coding agents, in plain language: dark factory, harness engineering, constraint, holdout scenarios and more.`} extraLd={ld}>
+  <h1>Glossary</h1>
+  <p class="lede">The words people use about software factories, in plain language. Many are borrowed from manufacturing and some are only months old, so people use them differently. This is what we mean by them here. If you think one is wrong, <a href="https://github.com/marshal-org/the-software-factory">change it</a>.</p>
+  <dl class="terms">
+    {terms.map(t => (
+      <div id={t.id}>
+        <dt>{t.url ? <a href={t.url}>{t.term}</a> : t.term}{t.aka && <small>Also: {t.aka.join(', ')}</small>}</dt>
+        <dd>{t.definition}{t.more && <>{' '}<a class="more" href={t.more[1]}>{t.more[0]}</a></>}</dd>
+      </div>
+    ))}
+  </dl>
+</Base>
+<style>
+.lede { font-size: 21px; line-height: 1.45; max-width: 62ch; margin: 24px 0 36px; }
+.terms { margin: 0; border-top: 4px solid var(--ink); }
+.terms > div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 4px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.terms > div:target { border-left: 8px solid var(--accent); padding-left: 18px; }
+dt { font: 900 26px/1 var(--display); text-transform: uppercase; }
+dt small { display: block; font: 400 13px/1.4 var(--body); text-transform: none; color: var(--muted); margin-top: 6px; }
+dd { margin: 0; max-width: 62ch; }
+.more { white-space: nowrap; }
+@media (max-width: 640px) { .terms > div { grid-template-columns: 1fr; } .more { white-space: normal; } }
+</style>
