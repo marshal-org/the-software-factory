@@ -103,8 +103,9 @@
     send(d.event, x);
   });
 
-  // That a link out was followed: to Marshal, Runlease, GitHub or LinkedIn.
+  // That a link out was followed: to Marshal, Runlease, Breakwater, GitHub or LinkedIn.
   var OUT = [[/(^|\.)marshal\.codes$/, 'site_outbound_marshal'], [/(^|\.)runlease\.online$/, 'site_outbound_runlease'],
+    [/(^|\.)getbreakwater\.dev$/, 'site_outbound_breakwater'],
     [/(^|\.)github\.com$/, 'site_outbound_github'], [/(^|\.)linkedin\.com$/, 'site_outbound_linkedin']];
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
