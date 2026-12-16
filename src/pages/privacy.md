@@ -12,7 +12,7 @@ This site counts visits and a few game events. Google Analytics is added only if
 - Which page was opened, and which page you came from.
 - Your screen size, time zone and browser type.
 - In Lights Out: that a game started, which optimizations were installed, that the lights went out (day, grade, early spend, incidents), that "My factory" was used, and that a report was copied.
-- That a link to Marshal, Runlease, GitHub or LinkedIn was followed.
+- That a link to Marshal, Runlease, Breakwater, GitHub or LinkedIn was followed.
 
 This is counted with PostHog in its cookieless mode, which gives each visitor an anonymous identifier that changes every day. Nothing is stored in your browser. The whole of it is one short file, [analytics.js](/analytics.js).
 
