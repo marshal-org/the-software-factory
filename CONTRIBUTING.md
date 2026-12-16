@@ -26,6 +26,10 @@ Each play is a file in `src/pages/playbook/`. A play has to hold its weight: it 
 
 Add a Markdown file to `src/pages/stories/` with the same front matter as the existing story (title, summary, author, date). Answer: where was work piling up, what did you change, what moved, what became the constraint afterwards.
 
+## Add or change a glossary term
+
+Most terms are one entry in `src/glossary.js`: two or three sentences that say what it is and why it matters on a delivery line. A term that needs more gets a Markdown file in `src/pages/glossary/`, with the same front matter as the existing ones. Use one or the other, never both. If somebody coined the term, name them and link to the source.
+
 ## Style
 
 Plain language. Short sentences. Numbers where you have them. No vendor pitches: name tools when they are part of the story, and name more than one when alternatives exist.

@@ -1,0 +1,45 @@
+---
+import Base from './Base.astro';
+import { PLAYS } from '../plays.js';
+const { frontmatter: fm } = Astro.props;
+const pages = Object.values(import.meta.glob('../pages/glossary/*.md', { eager: true }));
+const bySlug = s => {
+  const p = pages.find(p => p.file.endsWith(`/${s}.md`));
+  if (!p) throw new Error(`Glossary: "${fm.term}" lists an unknown related term "${s}"`);
+  return { term: p.frontmatter.term, url: `/glossary/${s}/` };
+};
+const related = (fm.related ?? []).map(bySlug);
+const play = PLAYS.find(p => p.slug === fm.play);
+if (fm.play && !play) throw new Error(`Glossary: "${fm.term}" lists an unknown play "${fm.play}"`);
+const set = new URL('/glossary/', Astro.site).href;
+const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: fm.term, description: fm.definition, url: new URL(Astro.url.pathname, Astro.site).href, inDefinedTermSet: set, ...(fm.aka ? { alternateName: fm.aka } : {}) };
+---
+<Base title={fm.title} description={fm.description} type="article" author="Ofir Makmal" extraLd={ld}>
+  <article class="term">
+    <p class="eyebrow"><a href="/glossary/">Glossary</a> · {fm.term}</p>
+    <h1>{fm.title}</h1>
+    <p class="def">{fm.definition}</p>
+    {fm.aka && <p class="aka">Also called: {fm.aka.join(', ')}</p>}
+    <div class="prose body"><slot /></div>
+    <aside class="next">
+      {play && <p><small>The play</small><a href={`/playbook/${play.slug}/`}>{play.title}</a></p>}
+      {related.length > 0 && <p><small>Related terms</small>{related.map((r, i) => <>{i > 0 && ', '}<a href={r.url}>{r.term}</a></>)}</p>}
+    </aside>
+  </article>
+</Base>
+<style>
+.term { max-width: 760px; }
+.eyebrow, .next small { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.eyebrow { margin: 0 0 18px; }
+.eyebrow a { color: var(--muted); }
+h1 { font-size: clamp(38px, 6vw, 68px); }
+.def { font: 500 clamp(20px, 2.6vw, 25px)/1.4 var(--body); margin: 28px 0 12px; padding: 4px 0 4px 22px; border-left: 8px solid var(--accent); }
+.aka { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+.body :global(h2) { font-size: 28px; margin-top: 40px; }
+.body :global(p), .body :global(li) { font-size: 18px; line-height: 1.6; }
+.body :global(h2 + p) { margin-top: 10px; }
+.body :global(blockquote) { margin: 20px 0; padding: 4px 20px; background: var(--panel); border: 1px solid var(--line); }
+.next { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.next p { margin: 0; font-weight: 600; }
+.next small { display: block; margin-bottom: 4px; }
+</style>

@@ -17,6 +17,7 @@ Agents made writing code cheap. The rest of the delivery line was built for peop
 | **[Manifesto](https://thesoftwarefactory.site/manifesto/)** | What we believe about shipping software with agents, and what we refuse. | `src/pages/manifesto.md` |
 | **[Journey](https://thesoftwarefactory.site/journey/)** | Six stages from autocomplete to lights out, and the constraint that shows up at each. | `src/pages/journey.astro` |
 | **[Stories](https://thesoftwarefactory.site/stories/)** | Accounts from teams: where work piled up, what they changed, what broke next. | `src/pages/stories/` |
+| **[Glossary](https://thesoftwarefactory.site/glossary/)** | The words people use about software factories, in plain language. | `src/glossary.js`, `src/pages/glossary/` |
 
 New to the idea? Start with [What is a software factory?](https://thesoftwarefactory.site/what-is-a-software-factory/)
 

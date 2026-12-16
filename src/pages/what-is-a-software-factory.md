@@ -15,7 +15,7 @@ In a traditional team, people stand at every station of the line: they write the
 
 A dark factory, or lights-out factory, is the far end of the same road. The term comes from manufacturing, where a plant run entirely by robots needs no lighting. In software it means that no person writes the code and no person reads it before it ships: specifications go in and working software comes out.
 
-Most teams are nowhere near that, and most do not need to be. The useful question is where your line is today and what is holding it back. See the [journey](/journey/) for the stages in between.
+Most teams are nowhere near that, and most do not need to be. The useful question is where your line is today and what is holding it back. See the [journey](/journey/) for the stages in between, and [dark factory](/glossary/dark-factory/) in the glossary for what has to be true first.
 
 ## How do you build one?
 
@@ -29,6 +29,7 @@ So you do not install a software factory. You tune the line you have, one constr
 - [The Playbook](/playbook/) has the plays that hold up in practice.
 - [Lights Out](/lights-out/) is a simulator where you can try it on a ten-engineer team, or on your own numbers.
 - [Stories](/stories/) are accounts from teams that have done it.
+- [The glossary](/glossary/) explains the words.
 
 ## What changes for engineers?
 
