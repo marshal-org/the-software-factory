@@ -113,3 +113,22 @@
 }
 @media (prefers-reduced-motion: reduce) { .sv * { transition: none !important; } }
 .rep .cta .btn { margin-top: 20px; }
+
+.sv { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.sv button, .sv a, .sv select, .sv input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sv [hidden] { display: none; }
+@media (max-width: 700px), (max-height: 500px) {
+  /* more room for the question: the site menu is back on the first screen and in the report */
+  body:has(.ask) .nav ul { display: none; }
+  body:has(.ask) main { padding-top: 22px; }
+  .sv .prog { margin-bottom: 20px; }
+  .sv .nav2 { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0 max(12px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 700px) { .sv .grid .opt { font-size: 13px; } }
+@media (max-width: 359px) { .sv .grid:not(.both) > div > div { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Safari ignores the height of its own select */
+.sv select { -webkit-appearance: none; appearance: none; padding-right: 40px; background: var(--panel) linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 20px center / 7px 7px no-repeat; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(-45deg, transparent 50%, var(--ink) 50%); background-position: right 21px center, right 15px center; background-size: 6px 6px; }
+@media (max-width: 359px) {
+  .rep .areas li { grid-template-columns: 100px minmax(0, 1fr) 30px; } .rep .areas em { display: none; }
+  .rep .line span { writing-mode: vertical-rl; width: 100%; height: 66px; box-sizing: border-box; padding: 0; line-height: 1; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+}

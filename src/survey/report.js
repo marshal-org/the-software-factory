@@ -51,11 +51,11 @@ function html(r, d) {
     ${r.stage === null ? '' : `<div class="lamps" role="img" aria-label="${5 - r.stage} of 5 lamps are still on">${[0, 1, 2, 3, 4].map(i => `<i class="${i < 5 - r.stage ? 'on' : ''}"></i>`).join('')}<span>${r.stage === 5 ? 'All lamps are out' : `${5 - r.stage} of 5 lamps still on`}</span></div>`}</div>
   <div class="head"><div><h1>${d.title}</h1><p class="lead">${d.line}</p>${d.gap ? `<p>${d.gap}</p>` : ''}</div>
     ${r.total === null ? '' : `<p class="num" aria-label="Score ${r.total} out of 100"><b>${r.total}</b><span>out of 100</span></p>`}</div>
-  ${stage ? `<ol class="road">${STAGE.map((s, i) => `<li class="${i === r.stage ? 'now' : ''} ${i === r.goal ? 'goal' : ''} ${i < r.stage ? 'past' : ''}"><em>${i === r.stage && i === r.goal ? 'Today and end of 2027' : i === r.stage ? 'Today' : i === r.goal ? 'End of 2027' : ''}</em><i></i><span>${s[0]}</span></li>`).join('')}</ol>` : ''}
+  ${stage ? `<ol class="road">${STAGE.map((s, i) => `<li class="${i === r.stage ? 'now' : ''} ${i === r.goal ? 'goal' : ''} ${i < r.stage ? 'past' : ''}"><em>${i === r.stage && i === r.goal ? 'Today and 2027' : i === r.stage ? 'Today' : i === r.goal ? 'End of 2027' : ''}</em><i></i><span>${s[0]}</span></li>`).join('')}</ol>` : ''}
 </section>
 <section class="cols"><div><h2>Six areas</h2><ul class="areas">${AREAS.map((id, i) => { const v = r.areas[i]; return `<li class="${v === null ? 'no' : v < 50 ? 'low' : ''}"><span>${AREA[id].name}</span><i><b style="width:${v ?? 0}%"></b></i><strong>${v ?? ''}</strong><em>${word(v)}</em></li>`; }).join('')}</ul></div>
   <div><h2>${r.wait === null ? 'Your line' : 'Where work piles up'}</h2><div class="line">${STATION.map((s, i) => `<div>${i === r.wait ? '<i></i>' : ''}<span class="${i === r.wait ? 'hot' : ''}">${s}</span></div>`).join('')}</div>
-  <p>${r.wait === null ? 'No single place was named. Follow one change from start to production, and note where it waits.' : `Work waits longest at ${STATION[r.wait]}. Speeding up the steps before it will only make the pile bigger.`}</p>
+  <p>${r.wait === null ? 'No single place was named. Follow one change from start to production, and note where it waits.' : `Work waits longest at ${STATION[r.wait]}. ${r.wait === 0 ? 'Faster coding will not help much until more work is ready to start.' : 'Speeding up the steps before it will only make the pile bigger.'}`}</p>
   ${d.best ? `<p class="works"><b>What already works:</b> ${d.best.good}</p>` : ''}</div></section>
 ${d.moves.length ? `<section><h2>${d.moves.length === 3 ? 'Three moves' : 'Next moves'} for 2027</h2><ol class="moves">${d.moves.map((m, i) => `<li><p class="tag">${m.name}, ${m.v} out of 100</p><h3>${m.move}</h3><p>${m.why}</p><p class="mon"><b>First step:</b> ${m.first}</p><a href="${SITE}/playbook/${m.play}/">Read the play</a></li>`).join('')}</ol></section>` : ''}`;
 }
@@ -86,7 +86,7 @@ export async function card(r) {
 }
 
 const shareBox = own => `<section class="share"><div><h2>${own ? 'Show it to your team' : 'Pass it on'}</h2><p>${own ? 'Anyone with the link sees this same report: the status, the weak areas and the moves. It shows your scores, not your answers. Send it only to people who should see it.' : 'The same link opens the same report for everyone.'}</p>
-  <div class="btns"><button class="btn" id="copy">Copy the link</button><a class="btn2" id="li" target="_blank" rel="noopener">LinkedIn</a><a class="btn2" id="xx" target="_blank" rel="noopener">X</a><a class="btn2" id="wa" target="_blank" rel="noopener">WhatsApp</a></div><input id="link" readonly aria-label="Link to this report"></div>
+  <div class="btns"><button class="btn" id="phone" hidden>Share</button><button class="btn" id="copy">Copy the link</button><a class="btn2" id="li" target="_blank" rel="noopener">LinkedIn</a><a class="btn2" id="xx" target="_blank" rel="noopener">X</a><a class="btn2" id="wa" target="_blank" rel="noopener">WhatsApp</a></div><input id="link" readonly aria-label="Link to this report"></div>
   <div><img id="card" alt="Picture of the result" width="1200" height="630"><a class="btn2" id="dl" download="software-factory-readiness.png">Download the picture</a></div></section>`;
 
 export function topicQuestions(topic, answers) {
@@ -128,6 +128,10 @@ export function mountReport(root, code) {
   $('li').href = `https://www.linkedin.com/sharing/share-offsite/?url=${e(link)}`;
   $('xx').href = `https://x.com/intent/post?url=${e(link)}&text=${e(text)}`;
   $('wa').href = `https://wa.me/?text=${e(text + ' ' + link)}`;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { // the phone's own share menu
+    $('phone').hidden = false;
+    $('phone').onclick = () => navigator.share({ title: document.title, text, url: link }).catch(() => {}); // closed without sharing
+  }
   $('copy').onclick = async ev => {
     const b = ev.currentTarget;
     try { await navigator.clipboard.writeText(link); b.textContent = 'Copied'; } catch { $('link').focus(); $('link').select(); b.textContent = 'Copy it from the box'; }

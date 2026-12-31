@@ -1,7 +1,7 @@
 ---
 const fm = Astro.props.frontmatter;
 const { title, description = 'A community guide to building a software factory with AI coding agents: a simulator, a playbook, a manifesto and stories from real teams.' } = fm ?? Astro.props;
-const { fullTitle, type = fm ? 'article' : 'website', author = fm?.author, extraLd, image = '/og.png', quiet = false } = Astro.props; // quiet: no analytics on this page
+const { fullTitle, type = fm ? 'article' : 'website', author = fm?.author, extraLd, image = '/og.png', quiet = false, noindex = false } = Astro.props; // quiet: no analytics on this page
 const pageTitle = fullTitle ?? (title ? `${title} · The Software Factory` : 'The Software Factory');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -27,6 +27,7 @@ const nav = [['/lights-out/', 'Lights Out'], ['/manifesto/', 'Manifesto'], ['/pl
 <title>{pageTitle}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f1f2ec">
