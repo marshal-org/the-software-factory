@@ -42,7 +42,7 @@ export function mountSurvey(root, { openReport = code => { location.href = `${pa
       <li><b>No name and no sign-in.</b> We do not ask who you are.</li>
       <li><b>Saved as you go.</b> Your answers are kept even if you stop in the middle. You can delete them later.</li>
       <li><b>Your IP address</b> is kept for a short time, only to stop spam, and then deleted. <a href="/privacy/#the-survey">Details</a></li></ul>
-      <p class="small">The survey is run by Ofir Makmal, who started this site and is the founder of Marshal, Runlease and Breakwater. The results will be published for everyone.</p></section>`;
+      <p class="small">The results will be published for everyone.</p></section>`;
     root.querySelector('#go').onclick = () => {
       if (s?.finished) return openReport(s.report);
       s = store.begin();

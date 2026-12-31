@@ -27,7 +27,7 @@ You can change your answer at any time with "Cookie settings" at the bottom of e
 
 ## The survey
 
-The [survey](/survey/) is separate from everything above. Its pages have no analytics at all.
+The [survey](/survey/) is separate from everything above. Its pages have no analytics at all. It is run by Ofir Makmal, who started this site and is the founder of Marshal, Runlease and Breakwater. It is not commercial, and the results are published for everyone.
 
 - **Your answers** are sent and stored as soon as you give them, even if you stop in the middle. We do not ask for your name or your company, and there is no free text.
 - **Your IP address** is stored with a random number, only to find spam and attempts to push the results. We delete it 30 days after the survey closes. We do not use it to find out who you are.
