@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { QUESTIONS, ROLES, TOPICS } from '../src/survey/questions.js';
+import { describe, topicQuestions } from '../src/survey/report.js';
+import { decode, encode, result, SCORED } from '../src/survey/score.js';
+import { mainQuestions } from '../src/survey/survey.js';
+import { validValue } from '../survey-api/src/index.js';
+
+const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+const EXAMPLE = { 'stage-now': 'parallel', 'stage-2027': 'evidence', wait: 'code-review', 'ticket-clarity': 'about-half', 'lead-time': 'about-a-week', 'test-env': 'often-a-queue', 'self-check': 'parts-of-it', 'test-trust': 3, 'agent-rules': 'yes-but-on-trust', 'agent-permissions': 'the-developers-own-full-access', 'pace-evidence': 'feedback-from-the-team', skill: 'mixed-a-few-experts', 'ai-leader': 'engineering-leadership' };
+
+test('every id and option is accepted by the service that stores answers', () => {
+  assert.equal(Object.keys(byId).length, QUESTIONS.length, 'ids are unique');
+  for (const q of QUESTIONS) {
+    assert.ok(validValue(q.id), q.id);
+    for (const [c] of [...(q.options ?? []), ...(q.rows ?? [])]) assert.ok(validValue(c), `${q.id}: ${c}`);
+    if (q.type !== 'scale') assert.equal(new Set(q.options.map(o => o[0])).size, q.options.length, q.id);
+    if (q.when) for (const c of q.when[1]) assert.ok(byId[q.when[0]].options.some(o => o[0] === c), q.id);
+  }
+});
+
+test('every scored answer exists in the survey, and every option is scored or left out on purpose', () => {
+  const out = new Set(['hard-to-say', 'no-agents']);
+  for (const [id, s] of Object.entries(SCORED)) {
+    const options = byId[id].type === 'scale' ? ['1', '2', '3', '4', '5'] : byId[id].options.map(o => o[0]);
+    assert.deepEqual(options.filter(o => !out.has(o)).sort(), Object.keys(s.points).sort(), id);
+  }
+});
+
+test('the score, the link code and back', () => {
+  const r = result(EXAMPLE);
+  assert.deepEqual(r.areas, [50, 42, 59, 34, 33, 59]);
+  assert.equal(r.total, 46);
+  assert.equal(encode(r), 'r1-2-4-4-50-42-59-34-33-59');
+  assert.deepEqual(decode(encode(r)), r);
+  assert.deepEqual(describe(r).moves.map(m => m.id), ['measure', 'guardrails', 'fast']);
+});
+
+test('unknown answers never lower the score, and too few answers give no total', () => {
+  const r = result({ ...EXAMPLE, 'ticket-clarity': 'hard-to-say' });
+  assert.equal(r.areas[0], null); assert.equal(r.total, 45);
+  const few = result({ skill: 'advanced' });
+  assert.equal(few.total, null); assert.deepEqual(decode(encode(few)), few);
+  assert.equal(result({}).total, null);
+  assert.ok(describe(result({})).title);
+});
+
+test('an area is never both a strength and a move', () => {
+  const d = describe(result({ 'agent-rules': 'yes-but-on-trust', 'pace-evidence': 'measured-now-only', skill: 'mostly-confident' }));
+  assert.equal(d.moves.length, 3); assert.equal(d.best, null);
+});
+
+test('a broken or hostile link is refused', () => {
+  for (const c of ['', 'r1', 'r2-1-1-1-1-1-1-1-1-1', 'r1-9-1-1-1-1-1-1-1-1', 'r1-1-1-1-1-1-1-1-1-101', 'r1-1-1-1-<b>-1-1-1-1-1', 'r1-1-1-1-1-1-1-1-1-1-1']) assert.equal(decode(c), null, c);
+});
+
+test('each role gets a survey of a fair length, and only questions for that role', () => {
+  for (const [work, role] of Object.entries(ROLES)) {
+    const list = mainQuestions({ work });
+    assert.ok(list.length <= 40 && list.length >= 15, `${work}: ${list.length}`);
+    assert.ok(list.every(q => q.who === 'A' || q.who.includes(role)));
+    for (const t of TOPICS) assert.ok(topicQuestions(t, { work }).length <= 5);
+  }
+});

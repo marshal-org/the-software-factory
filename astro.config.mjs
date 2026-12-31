@@ -6,6 +6,6 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     // Lights Out is a static page in public/, so it is listed by hand.
-    sitemap({ customPages: ['https://thesoftwarefactory.site/lights-out/'], filter: page => !page.includes('/404') }),
+    sitemap({ customPages: ['https://thesoftwarefactory.site/lights-out/'], filter: page => !page.includes('/404') && !page.includes('/survey/report') }),
   ],
 });
