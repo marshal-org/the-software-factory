@@ -1,10 +1,10 @@
 ---
 const fm = Astro.props.frontmatter;
 const { title, description = 'A community guide to building a software factory with AI coding agents: a simulator, a playbook, a manifesto and stories from real teams.' } = fm ?? Astro.props;
-const { fullTitle, type = fm ? 'article' : 'website', author = fm?.author, extraLd } = Astro.props;
+const { fullTitle, type = fm ? 'article' : 'website', author = fm?.author, extraLd, image = '/og.png', quiet = false } = Astro.props; // quiet: no analytics on this page
 const pageTitle = fullTitle ?? (title ? `${title} · The Software Factory` : 'The Software Factory');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
 // links shared from the footer say where they were shared, so visits can be traced to a channel
 const shared = ch => encodeURIComponent(`${canonical}?utm_source=${ch}&utm_medium=share`);
 const person = { '@type': 'Person', name: 'Ofir Makmal', url: 'https://il.linkedin.com/in/ofirmakmal' };
@@ -95,8 +95,8 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--m
 footer .row { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
 footer .nw { white-space: nowrap; }
 </style>
-<script is:inline defer src="/analytics.js"></script>
-<script is:inline defer src="/consent.js"></script>
+{!quiet && <script is:inline defer src="/analytics.js"></script>}
+{!quiet && <script is:inline defer src="/consent.js"></script>}
 </head>
 <body>
 <div class="shell">
@@ -118,8 +118,9 @@ footer .nw { white-space: nowrap; }
       <a class="co" href="https://getbreakwater.dev/?utm_source=thesoftwarefactory"><img src="/logos/breakwater.svg" alt="Breakwater logo" width="16" height="16" />Breakwater</a>.
       He has led engineering at several startups as VP Engineering and CTO, and spent years as a consultant helping dozens of engineering teams tune both their software and the way they deliver it.</p>
     <div class="row">
-      <span><a href="/what-is-a-software-factory/">What is a software factory?</a> · <a href="/privacy/">Privacy</a> · <a href="/privacy/" data-consent-open>Cookie settings</a> · Code MIT, words CC BY 4.0</span>
-      <span class="share">Share this page: <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shared('linkedin')}`} target="_blank" rel="noopener">LinkedIn</a><a href={`https://x.com/intent/post?url=${shared('x')}&text=${encodeURIComponent(title || 'The Software Factory')}&via=${xSite.slice(1)}`} target="_blank" rel="noopener">X</a><a href={`https://wa.me/?text=${encodeURIComponent(title || 'The Software Factory')}%20${shared('whatsapp')}`} target="_blank" rel="noopener">WhatsApp</a></span>
+      <span><a href="/what-is-a-software-factory/">What is a software factory?</a> · <a href="/privacy/">Privacy</a>{!quiet && <> · <a href="/privacy/" data-consent-open>Cookie settings</a></>} · Code MIT, words CC BY 4.0</span>
+      {/* a report link needs its result, so the report page has its own share buttons */}
+      {!canonical.includes('/survey/report') && <span class="share">Share this page: <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shared('linkedin')}`} target="_blank" rel="noopener">LinkedIn</a><a href={`https://x.com/intent/post?url=${shared('x')}&text=${encodeURIComponent(title || 'The Software Factory')}&via=${xSite.slice(1)}`} target="_blank" rel="noopener">X</a><a href={`https://wa.me/?text=${encodeURIComponent(title || 'The Software Factory')}%20${shared('whatsapp')}`} target="_blank" rel="noopener">WhatsApp</a></span>}
     </div>
   </footer>
 </div>
