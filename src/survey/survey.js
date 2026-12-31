@@ -37,7 +37,7 @@ export function mountSurvey(root, { openReport = code => { location.href = `${pa
     root.innerHTML = `<section class="intro"><p class="kick">State of the Software Factory 2027</p>
       <h1>Everyone talks about autonomous software. How close are you, really?</h1>
       <p class="lead">Answer for about 10 minutes and get a readiness report for your team: where you stand, what holds you back and three moves for 2027.</p>
-      <div class="btns"><button class="btn" id="go">${s?.finished ? 'See my report' : middle ? 'Continue where I stopped' : 'Start'}</button>${s?.finished ? '<button class="btn2" id="again">Go over my answers</button>' : ''}</div>
+      <div class="btns"><button class="btn" id="go">${s?.finished ? 'See my report' : middle ? 'Continue where I stopped' : 'Start'}</button>${s?.finished ? '<button class="btn2" id="again">Go over my answers</button>' : ''}${s?.finished || middle ? '<button class="btn2" id="reset">Start over</button>' : ''}</div><p id="resetmsg" role="status"></p>
       <ul class="terms"><li><b>Your best guess is fine.</b> No need to check anything. You can skip any question after the first.</li>
       <li><b>No name and no sign-in.</b> We do not ask who you are.</li>
       <li><b>Saved as you go.</b> Your answers are kept even if you stop in the middle. You can delete them later.</li>
@@ -51,6 +51,14 @@ export function mountSurvey(root, { openReport = code => { location.href = `${pa
       if (s.at === 'details') details(); else run(null, Math.max(at, 0));
     };
     root.querySelector('#again')?.addEventListener('click', () => run(null, 0));
+    root.querySelector('#reset')?.addEventListener('click', async ev => {
+      const b = ev.currentTarget, msg = root.querySelector('#resetmsg');
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, start over'; msg.textContent = 'This deletes the answers you gave so far. It cannot be undone.'; return; }
+      b.disabled = true;
+      try { await store.forget(); } catch { b.disabled = false; msg.textContent = 'We could not start over. Your answers are still here. Please try again in a minute.'; return; }
+      s = store.begin();
+      run(null, 0);
+    });
   }
 
   // list is null for the main survey, because the questions depend on the answers

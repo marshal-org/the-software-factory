@@ -60,8 +60,13 @@ export function finish() { memory.finished = true; memory.pending['/finish'] = t
 
 export async function forget() {
   const s = memory;
-  if (API) { const r = await post('/delete', { id: s.id }); if (!r.ok) throw new Error('not deleted'); }
-  memory = null;
+  // No answer may be on its way during the delete, or it would bring the response back.
+  while (running) await new Promise(r => setTimeout(r, 50));
+  running = true;
+  try {
+    if (API) { const r = await post('/delete', { id: s.id }); if (!r.ok) throw new Error('not deleted'); }
+    memory = null;
+  } finally { running = false; }
   try { localStorage.removeItem(KEY); } catch { /* nothing stored */ }
 }
 export async function sendEmail(email) {
