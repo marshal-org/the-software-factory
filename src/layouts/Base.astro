@@ -111,6 +111,7 @@ footer .nw { white-space: nowrap; }
     {Astro.props.frontmatter?.author && <p class="byline">By {Astro.props.frontmatter.author}</p>}
     <slot />
   </div></main>
+  {quiet ? <footer><p>An open community project. <a href="/privacy/#the-survey">Privacy and who runs the survey</a></p></footer> :
   <footer>
     <p class="by">A community project about the road to software factories. Started by <span class="who">Ofir Makmal</span>{' '}
       <span class="nw">(<a href={linkedin} rel="me noopener">LinkedIn</a>, <a href={`https://x.com/${xAuthor.slice(1)}`} rel="me noopener">X</a>)</span>, founder of{' '}
@@ -119,11 +120,10 @@ footer .nw { white-space: nowrap; }
       <a class="co" href="https://getbreakwater.dev/?utm_source=thesoftwarefactory"><img src="/logos/breakwater.svg" alt="Breakwater logo" width="16" height="16" />Breakwater</a>.
       He has led engineering at several startups as VP Engineering and CTO, and spent years as a consultant helping dozens of engineering teams tune both their software and the way they deliver it.</p>
     <div class="row">
-      <span><a href="/what-is-a-software-factory/">What is a software factory?</a> · <a href="/privacy/">Privacy</a>{!quiet && <> · <a href="/privacy/" data-consent-open>Cookie settings</a></>} · Code MIT, words CC BY 4.0</span>
-      {/* a report link needs its result, so the report page has its own share buttons */}
-      {!canonical.includes('/survey/report') && <span class="share">Share this page: <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shared('linkedin')}`} target="_blank" rel="noopener">LinkedIn</a><a href={`https://x.com/intent/post?url=${shared('x')}&text=${encodeURIComponent(title || 'The Software Factory')}&via=${xSite.slice(1)}`} target="_blank" rel="noopener">X</a><a href={`https://wa.me/?text=${encodeURIComponent(title || 'The Software Factory')}%20${shared('whatsapp')}`} target="_blank" rel="noopener">WhatsApp</a></span>}
+      <span><a href="/what-is-a-software-factory/">What is a software factory?</a> · <a href="/privacy/">Privacy</a> · <a href="/privacy/" data-consent-open>Cookie settings</a> · Code MIT, words CC BY 4.0</span>
+      <span class="share">Share this page: <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shared('linkedin')}`} target="_blank" rel="noopener">LinkedIn</a><a href={`https://x.com/intent/post?url=${shared('x')}&text=${encodeURIComponent(title || 'The Software Factory')}&via=${xSite.slice(1)}`} target="_blank" rel="noopener">X</a><a href={`https://wa.me/?text=${encodeURIComponent(title || 'The Software Factory')}%20${shared('whatsapp')}`} target="_blank" rel="noopener">WhatsApp</a></span>
     </div>
-  </footer>
+  </footer>}
 </div>
 </body>
 </html>
