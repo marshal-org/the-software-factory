@@ -14,7 +14,7 @@
   },
   "d1_databases": [
     // The id is not a secret. It comes from `terraform output database_id`.
-    { "binding": "DB", "database_name": "survey", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "DB", "database_name": "survey", "database_id": "1ed29281-e76e-412a-a839-655203896f93" }
   ],
   "ratelimits": [
     { "name": "WRITES", "namespace_id": "2701", "simple": { "limit": 300, "period": 60 } },
