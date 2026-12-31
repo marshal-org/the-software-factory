@@ -10,7 +10,7 @@
   "vars": {
     "ALLOWED_ORIGIN": "https://thesoftwarefactory.site",
     // Answers are refused after this moment. IP addresses are deleted 30 days later.
-    "SURVEY_CLOSES": "2027-03-31T23:59:59Z"
+    "SURVEY_CLOSES": "2027-01-31T23:59:59Z"
   },
   "d1_databases": [
     // The id is not a secret. It comes from `terraform output database_id`.
