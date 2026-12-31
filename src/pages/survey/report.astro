@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../survey/survey.css';
+---
+<Base title="Software factory readiness report" quiet image="/og-survey.png" description="How ready is this team to let agents ship software? The status, the weak areas and three moves for 2027.">
+  <div id="report" class="sv rep"><noscript>The report needs JavaScript.</noscript></div>
+</Base>
+<script>
+  import { mountReport } from '../../survey/report.js';
+  const show = () => mountReport(document.getElementById('report'), location.hash.slice(1));
+  addEventListener('hashchange', show);
+  show();
+</script>
