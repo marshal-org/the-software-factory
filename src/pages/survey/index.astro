@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import '../../survey/survey.css';
 ---
-<Base title="How close is your team to autonomous software?" quiet image="/og-survey.png" description="A 10-minute survey about how software is really shipped in 2027. Get a readiness report for your team: where you stand, what holds you back and three moves. No name and no sign-in.">
+{/* noindex: remove at launch, and add the page to the sitemap in astro.config.mjs */}
+<Base title="How close is your team to autonomous software?" quiet noindex image="/og-survey.png" description="A 10-minute survey about how software is really shipped in 2027. Get a readiness report for your team: where you stand, what holds you back and three moves. No name and no sign-in.">
   <div id="survey" class="sv"><noscript>The survey needs JavaScript.</noscript></div>
 </Base>
 <script>

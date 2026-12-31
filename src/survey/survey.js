@@ -87,12 +87,15 @@ export function mountSurvey(root, { openReport = code => { location.href = `${pa
     root.querySelector('h1').focus({ preventScroll: true });
     scrollTo(0, 0);
     back.onclick = () => i > 0 ? go(-1) : list ? openReport(s.report) : intro();
-    next.onclick = () => go(1);
+    next.onclick = () => { if (!moving && !tooFast()) go(1); };
 
+    // A fast second tap must not answer or skip the question that has just appeared.
+    const shown = performance.now();
+    const tooFast = () => performance.now() - shown < 250;
     let moving = false;
     root.querySelector('.ask').onclick = ev => {
       const b = ev.target.closest('.opt');
-      if (!b || moving) return;
+      if (!b || moving || tooFast()) return;
       const v = q.type === 'scale' ? +b.dataset.v : b.dataset.v;
       let a = s.answers[q.id];
       if (q.type === 'one' || q.type === 'scale') {
