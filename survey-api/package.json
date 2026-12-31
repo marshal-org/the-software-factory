@@ -1,0 +1,14 @@
+{
+  "name": "survey-api",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "wrangler d1 migrations apply survey --local && wrangler dev",
+    "test": "node --test test/*.test.mjs",
+    "export": "node export.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
