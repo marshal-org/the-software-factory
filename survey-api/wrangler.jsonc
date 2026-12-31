@@ -1,0 +1,23 @@
+{
+  "name": "software-factory-survey",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // No request logs: they would hold IP addresses that the daily job cannot delete.
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["17 3 * * *"] },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://thesoftwarefactory.site",
+    // Answers are refused after this moment. IP addresses are deleted 30 days later.
+    "SURVEY_CLOSES": "2027-03-31T23:59:59Z"
+  },
+  "d1_databases": [
+    // The id is not a secret. It comes from `terraform output database_id`.
+    { "binding": "DB", "database_name": "survey", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "ratelimits": [
+    { "name": "WRITES", "namespace_id": "2701", "simple": { "limit": 300, "period": 60 } },
+    { "name": "NEW_PEOPLE", "namespace_id": "2702", "simple": { "limit": 30, "period": 60 } }
+  ]
+}
