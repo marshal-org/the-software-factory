@@ -72,7 +72,7 @@ function gaps(roles) {
   return out.sort((a, b) => Math.abs(b.l - b.h) - Math.abs(a.l - a.h)).slice(0, 5);
 }
 
-export function summarize(responses, answers, now = new Date()) {
+export function summarize(responses, answers, now = new Date(), deleted = 0) {
   const people = new Map(responses.map(r => [r.id, { ...r, a: {}, last: null }]));
   for (const x of [...answers].sort((a, b) => a.answered_at < b.answered_at ? -1 : 1)) {
     const p = people.get(x.response_id);
@@ -93,7 +93,7 @@ export function summarize(responses, answers, now = new Date()) {
   for (const p of list) if (!p.finished_at && now - new Date(p.updated_at) > 3600e3) left[p.last] = (left[p.last] ?? 0) + 1;
   const done = list.filter(p => p.finished_at);
   return {
-    updated: now.toISOString(), started: list.length, finished: done.length,
+    updated: now.toISOString(), started: list.length, finished: done.length, deleted,
     minutes: median(done.map(p => Math.round((new Date(p.finished_at) - new Date(p.started_at)) / 60e3))),
     roles: byId.work.options.map(([code, name]) => ({ name, n: list.filter(p => p.a.work === code).length })),
     noChannel: list.filter(p => !p.a.source).length,
@@ -113,7 +113,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!relative(dirname(here), out).startsWith('..')) { console.error('Choose a place outside this repository.'); process.exit(1); }
   const read = sql => JSON.parse(execFileSync('npx', ['wrangler', 'd1', 'execute', 'survey', process.argv.includes('--local') ? '--local' : '--remote', '--json', '--command', sql],
     { cwd: here, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 1 << 28 }))[0].results;
-  const data = summarize(read('SELECT id, started_at, updated_at, finished_at FROM responses'), read('SELECT * FROM answers'));
+  const data = summarize(read('SELECT id, started_at, updated_at, finished_at FROM responses'), read('SELECT * FROM answers'), new Date(), read('SELECT coalesce(sum(n), 0) AS n FROM deletions')[0].n);
   writeFileSync(out, page(data), { mode: 0o600 });
   console.log(`${out}: ${data.started} started, ${data.finished} finished`);
 }

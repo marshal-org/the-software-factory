@@ -12,6 +12,7 @@ It is a small Cloudflare Worker with a D1 database. The site itself is static an
 | `responses` | a random ID, the version of the questions, start and finish time | when the person asks |
 | `answers` | the chosen options, saved the moment they are given | when the person asks |
 | `ips` | the IP address, used only to find spam | 30 days after the survey closes, or when the person asks |
+| `deletions` | how many people deleted their answers on each day, and nothing else | never |
 | `emails` | addresses of people who asked for the report, with nothing that links them to answers | after the report is sent, by hand |
 
 Free text is refused, so nobody can send a name or a company by mistake.

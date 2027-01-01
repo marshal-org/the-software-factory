@@ -21,7 +21,7 @@ async function start(closes) {
 let main, db;
 before(async () => { main = await start(CLOSES); db = main.db; });
 after(() => main?.server.close());
-beforeEach(async () => { for (const t of ['responses', 'answers', 'ips', 'emails']) await db.prepare(`DELETE FROM ${t}`).run(); });
+beforeEach(async () => { for (const t of ['responses', 'answers', 'ips', 'emails', 'deletions']) await db.prepare(`DELETE FROM ${t}`).run(); });
 
 const post = (path, body, { ip = '192.0.2.1', origin = SITE, on = main, method = 'POST' } = {}) =>
   on.worker.fetch('http://api' + path, {
@@ -141,4 +141,12 @@ test('the export holds exactly what was sent', () => {
   assert.equal(files['responses.csv'], 'id,version,started_at,updated_at,finished_at,same_ip\np1,v1,t1,t2,,2\np2,v1,t3,t4,t4,2\n');
   assert.ok(!('ips.csv' in files), 'addresses only when asked');
   assert.ok(toCsv(sql, { ips: true })['ips.csv'].includes('p1,192.0.2.1'));
+});
+
+test('a deletion is counted once, and only when there was something to delete', async () => {
+  const id = randomUUID(), other = randomUUID();
+  await answer(id, 'stage', 'by-hand'); await answer(other, 'stage', 'by-hand');
+  for (const x of [id, id, randomUUID(), other]) assert.equal((await post('/delete', { id: x })).status, 204);
+  assert.deepEqual(await all('SELECT * FROM deletions'), [{ day: new Date().toISOString().slice(0, 10), n: 2 }]);
+  assert.equal((await all('SELECT * FROM responses')).length, 0);
 });
