@@ -101,8 +101,7 @@ function ownParts(s, d) {
     .sort((a, b) => weak.has(b.area) - weak.has(a.area));
   return `<section class="deeper"><h2>Go deeper on a topic</h2><p>Optional. Each topic has up to five quick questions and ends with one practical idea for your team. Your answers also make the industry report better.</p>
   <ul>${open.map(t => `<li><a href="${paths.topic(t.id)}" class="${s.topics[t.id] ? 'done' : ''}"><b>${t.title}</b><span>${s.topics[t.id] ? 'Done. Thank you.' : `${t.count} questions${weak.has(t.area) ? ', close to a weak area of yours' : ''}`}</span></a></li>`).join('')}</ul></section>
-<section class="cols"><form id="mail"><h2>Get the industry report</h2><p>We will send it once, when it is ready. Your address is stored apart from your answers.</p><div class="row"><input id="email" type="email" required autocomplete="email" aria-label="Email" placeholder="you@company.com"><button class="btn">Send it to me</button></div><p id="mailmsg" role="status"></p></form>
-<div><h2>Your answers</h2><p>They are saved without your name. You can delete them at any time from this browser.</p><button class="btn2" id="del">Delete my answers</button><p id="delmsg" role="status"></p></div></section>`;
+<section><form id="mail"><h2>Get the industry report</h2><p>We will send it once, when it is ready. Your address is stored apart from your answers.</p><div class="row"><input id="email" type="email" required autocomplete="email" aria-label="Email" placeholder="you@company.com"><button class="btn">Send it to me</button></div><p id="mailmsg" role="status"></p></form></section>`;
 }
 
 const about = `<details class="about"><summary>How the score works</summary><p>Up to 18 questions count, depending on your role. They cover six areas: clear work, a fast line, proof, guardrails, measurement and people. Each answer gives 0 to 100 points, each area is the average of its answers, and the score is the average of the areas. "Hard to say" and skipped questions do not count, and with fewer than four known areas there is no total. Your stage, your plan for 2027 and where work waits are shown next to the score, but do not change it. This is a self-assessment. The points are our judgment, not a proven model, and <a href="https://github.com/marshal-org/the-software-factory/blob/main/src/survey/score.js">anyone can read and question them</a>.</p></details>`;
@@ -118,7 +117,7 @@ export function mountReport(root, code) {
   const d = describe(r);
   const own = Boolean(s?.finished && s.report === encode(r));
   root.innerHTML = html(r, d) + shareBox(own) + (own ? ownParts(s, d)
-    : `<section class="cta"><h2>How ready is your team?</h2><p>Answer the same questions for about 10 minutes and get your own report. No name and no sign-in.</p><a class="btn" href="${paths.survey}?from=shared-report">Get my report</a></section>`) + about;
+    : `<section class="cta"><h2>How ready is your team?</h2><p>Answer the same questions for about 10 minutes and get your own report. No name and no sign-in.</p><a class="btn" href="${paths.survey}?from=shared-report">Get my report</a></section>`) + about + (own ? '<p class="forget">Your answers are saved without your name. <button id="del" type="button">Delete my answers</button></p><p class="forget" id="delmsg" role="status"></p>' : '');
   document.title = `${d.title}${r.total === null ? '' : `, ${r.total} out of 100`} · The Software Factory`;
 
   const $ = id => root.querySelector('#' + id);

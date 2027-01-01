@@ -75,9 +75,12 @@ async function finish(body, env, now) {
     .bind(needId(body), now).run();
 }
 
-async function forget(body, env) {
+async function forget(body, env, now) {
   const id = needId(body);
   await env.DB.batch([
+    env.DB.prepare(                                                  // only the number of people, never which
+      `INSERT INTO deletions (day, n) SELECT ?2, 1 WHERE EXISTS (SELECT 1 FROM responses WHERE id = ?1)
+       ON CONFLICT (day) DO UPDATE SET n = n + 1`).bind(id, now.slice(0, 10)),
     env.DB.prepare('DELETE FROM answers WHERE response_id = ?1').bind(id),
     env.DB.prepare('DELETE FROM ips WHERE response_id = ?1').bind(id),
     env.DB.prepare('DELETE FROM responses WHERE id = ?1').bind(id),
@@ -131,7 +134,7 @@ export default {
       const now = new Date().toISOString();
 
       // Deleting your own answers must work after the survey closes too.
-      if (path === '/delete') { await forget(body, env); return reply(204); }
+      if (path === '/delete') { await forget(body, env, now); return reply(204); }
       if (!(Date.now() < Date.parse(env.SURVEY_CLOSES))) throw new Refused(410, 'survey is closed');
       if (path === '/answer') await saveAnswer(body, ip, env, now);
       else if (path === '/finish') await finish(body, env, now);

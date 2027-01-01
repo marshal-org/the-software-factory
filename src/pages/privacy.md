@@ -33,7 +33,7 @@ The [survey](/survey/) is separate from everything above. Its pages have no anal
 - **The link you came from.** Links to the survey can carry the name of a channel, for example `?from=linkedin`. We store that name with your answers, to see if one channel has too much weight in the results. It is the same for everyone who uses that link.
 - **Your IP address** is stored with a random number, only to find spam and attempts to push the results. We delete it 30 days after the survey closes. We do not use it to find out who you are.
 - **Your email address**, if you ask for the industry report, is stored apart from your answers, with nothing that connects the two. We use it once, to send the report.
-- **In your browser** we keep your answers, so you can continue later. "Start over" on the first page of the survey and "Delete my answers" at the end of your report remove them from your browser and from our database.
+- **In your browser** we keep your answers, so you can continue later. "Start over" on the first page of the survey and "Delete my answers" at the end of your report remove them from your browser and from our database. We keep only a count of how many people did that.
 - **The link to your report** holds your scores, not your answers. Anyone who has the link can see the scores. The scores are in the part of the address after the `#`, which browsers do not send to any server.
 - **Backups.** The database is on Cloudflare, which keeps restore points for up to 30 days. Deleted data disappears from them after that.
 - **Results** are published only for groups of 30 people or more.
