@@ -153,3 +153,11 @@ body:has(.ask) footer { display: none; }
 .rep .forget { margin-top: 14px; font-size: 14px; color: var(--muted); }
 .rep .forget button { background: none; border: 0; padding: 12px 4px; min-height: 44px; text-decoration: underline; cursor: pointer; }
 .rep #mail { max-width: 560px; }
+/* Text under the opening page. It is gone while people answer. */
+.sv-about { margin-top: 56px; border-top: 4px solid var(--ink); padding-top: 14px; }
+.sv-about h2 { margin-top: 0; }
+.sv-about > p { max-width: 66ch; }
+.sv-about > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4px 48px; }
+.sv-about h3 { margin-top: 20px; }
+.sv-about h3 + p { margin: 6px 0 0; }
+body:has(.ask) .sv-about { display: none; }
