@@ -11,6 +11,15 @@ const start = [
 ];
 ---
 <Base title="" fullTitle="The Software Factory | Build with AI coding agents" description="A community guide to building a software factory with AI coding agents: a simulator, a playbook, a manifesto and stories from real teams.">
+  <a class="poll27" href="/survey/?from=home-banner">
+    <span class="txt">
+      <span class="k">State of the Software Factory 2027</span>
+      <b>How close is your team to lights out?</b>
+      <span class="d">Answer for about 10 minutes and get your own readiness report, with three moves for 2027. No name and no sign-in. Open until January 31.</span>
+    </span>
+    <span class="act"><span class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="go">Take the survey</span></span>
+  </a>
+
   <section class="hero">
     <h1>You do not install a software factory. You tune one.</h1>
     <p class="lede">Agents made writing code cheap. The rest of your delivery line did not get the memo. This is a community guide to the road from AI-assisted coding to a factory that ships with the lights out, one constraint at a time.</p>
@@ -75,6 +84,22 @@ factorymeter serve</code></pre>
   </section>
 </Base>
 <style>
+.poll27 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: center; background: #171c1a; color: #f1f2ec; text-decoration: none; padding: 26px 30px; margin: -14px 0 48px; }
+.poll27 .txt { display: grid; gap: 8px; }
+.poll27 .k { color: #ffb02e; font-weight: 600; font-size: 15px; }
+.poll27 b { font: 900 clamp(32px, 5vw, 50px)/.95 var(--display); text-transform: uppercase; text-wrap: balance; }
+.poll27 .d { color: #c3c8bc; font-size: 16px; line-height: 1.45; max-width: 58ch; }
+.poll27 .act { display: grid; gap: 20px; justify-items: center; }
+.poll27 .go { background: #ffb02e; color: #18201d; font-weight: 600; padding: 12px 22px; white-space: nowrap; }
+.poll27:hover .go { background: #f1f2ec; }
+.poll27 .lamps { display: flex; gap: 12px; }
+/* The lamps go out one by one, and the last ones stay on: that is the question. */
+.poll27 .lamps i { width: 16px; height: 16px; border-radius: 50%; background: #ffb02e; box-shadow: 0 0 14px #ffb02e99; }
+.poll27 .lamps i:nth-child(n+4) { background: #3a4540; box-shadow: none; animation: out 1.6s backwards; }
+.poll27 .lamps i:nth-child(4) { animation-delay: .9s; }
+@keyframes out { 0%, 60% { background: #ffb02e; box-shadow: 0 0 14px #ffb02e99; } }
+@media (max-width: 700px) { .poll27 { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; margin-bottom: 36px; } .poll27 .act { grid-auto-flow: column; justify-content: space-between; align-items: center; } }
+@media (prefers-reduced-motion: reduce) { .poll27 .lamps i { animation: none !important; } }
 .hero h1 { max-width: 17ch; }
 .lede { font-size: 21px; line-height: 1.45; max-width: 58ch; margin: 24px 0; }
 .more { margin-left: 18px; }

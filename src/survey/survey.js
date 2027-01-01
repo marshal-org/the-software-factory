@@ -1,7 +1,7 @@
 // The survey itself: one question on the screen at a time, no typing.
 import { QUESTIONS, ROLES, TOPICS } from './questions.js';
-import { paths, topicQuestions } from './report.js';
-import { encode, result } from './score.js';
+import { describe, paths, topicQuestions } from './report.js';
+import { decode, encode, result } from './score.js';
 import * as store from './store.js';
 
 const DETAILS = ['level', 'company-size', 'industry', 'region'];
@@ -22,6 +22,14 @@ function options(q, seed) {
   return [...rest, ...last];
 }
 
+// An invented team in the middle of the range, so nobody takes it for a target.
+function example() {
+  const r = decode('r1-2-4-4-50-54-59-34-33-59'), d = describe(r);
+  return `<aside class="ex" aria-label="Example report"><p class="tg">Example report</p><p class="hd"><b>${d.title}</b><strong>${r.total}</strong></p>
+    <ul>${d.areas.map(a => `<li><span>${a.name}</span><i><b style="width:${a.v}%"></b></i><span>${a.v}</span></li>`).join('')}</ul>
+    <p class="mv"><b>First move for 2027:</b> ${d.moves[0].move}</p></aside>`;
+}
+
 export function mountSurvey(root, { openReport = code => { location.href = `${paths.report()}#${code}`; }, topic = null, preview = false } = {}) {
   if (!store.API && !preview) { // never let people answer when nothing can be saved
     root.innerHTML = '<section class="intro"><p class="kick">State of the Software Factory 2027</p><h1>The survey opens soon</h1><p class="lead">Come back in a few days.</p></section>';
@@ -34,10 +42,10 @@ export function mountSurvey(root, { openReport = code => { location.href = `${pa
 
   function intro() {
     const middle = s && !s.finished && Object.keys(s.answers).length;
-    root.innerHTML = `<section class="intro"><p class="kick">State of the Software Factory 2027</p>
+    root.innerHTML = `<section class="intro"><div class="${s?.finished ? '' : 'two'}"><div><p class="kick">State of the Software Factory 2027</p>
       <h1>Everyone talks about autonomous software. How close are you, really?</h1>
       <p class="lead">Answer for about 10 minutes and get a readiness report for your team: where you stand, what holds you back and three moves for 2027.</p>
-      <div class="btns"><button class="btn" id="go">${s?.finished ? 'See my report' : middle ? 'Continue where I stopped' : 'Start'}</button>${s?.finished ? '<button class="btn2" id="again">Go over my answers</button>' : ''}${s?.finished || middle ? '<button class="btn2" id="reset">Start over</button>' : ''}</div><p id="resetmsg" role="status"></p>
+      <div class="btns"><button class="btn" id="go">${s?.finished ? 'See my report' : middle ? 'Continue where I stopped' : 'Start'}</button>${s?.finished ? '<button class="btn2" id="again">Go over my answers</button>' : ''}${s?.finished || middle ? '<button class="btn2" id="reset">Start over</button>' : ''}</div><p id="resetmsg" role="status"></p></div>${s?.finished ? '' : example()}</div>
       <ul class="terms"><li><b>Your best guess is fine.</b> No need to check anything. You can skip any question after the first.</li>
       <li><b>No name and no sign-in.</b> We do not ask who you are.</li>
       <li><b>Saved as you go.</b> Your answers are kept even if you stop in the middle. You can delete them later.</li>

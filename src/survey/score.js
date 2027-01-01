@@ -12,12 +12,29 @@ const P = {
   'pace-evidence': { area: 'measure', points: { 'measured-before-and-after': 100, 'measured-now-only': 67, 'feedback-from-the-team': 33, 'my-own-feeling': 0 } },
   skill: { area: 'people', points: { 'no-experience': 0, beginners: 25, 'mixed-a-few-experts': 50, 'mostly-confident': 75, advanced: 100 } },
   'ai-leader': { area: 'people', points: { 'a-dedicated-ai-lead': 100, 'engineering-leadership': 67, it: 67, security: 67, 'data-or-ai-team': 67, 'ceo-or-ceo-office': 67, 'a-group-of-volunteers': 33, 'each-team-for-itself': 33, nobody: 0 } },
+  'security-relationship': { area: 'guardrails', points: { 1: 0, 2: 25, 3: 50, 4: 75, 5: 100 } },
+  interest: { area: 'people', points: { 'actively-against': 0, 'not-interested': 0, curious: 25, planning: 50, 'running-a-pilot': 75, 'already-working-this-way': 100 } },
+};
+// Lists: what is already in place counts, and `full` of them give 100 points.
+const LISTS = {
+  'merge-evidence': { area: 'proof', full: 4 },
+  'security-yes': { area: 'guardrails', full: 4 },
+  'automated-work': { area: 'people', full: 4 },
+  metrics: { area: 'measure', full: 3, only: ['lead-time', 'release-frequency', 'incidents-and-rollbacks', 'business-results'] }, // results, not activity
+};
+// Tables: each row belongs to an area. Rows without an answer do not count.
+const TABLES = {
+  'step-automation': { points: { people: 0, 'people-with-ai-help': 33, 'agents-a-person-approves': 67, 'agents-alone': 100 },
+    rows: { spec: 'clear', 'ci-fixes': 'fast', merge: 'fast', release: 'fast', testing: 'proof', review: 'proof' } },
+  unlock: { points: { already: 100, next: 25 },
+    rows: { 'clearer-specs': 'clear', 'faster-ci': 'fast', 'test-environments-per-change': 'fast', 'continuous-deployment': 'fast', 'better-tests': 'proof', 'automated-review': 'proof', 'approved-agent-permissions': 'guardrails', 'team-training': 'people' } },
 };
 export const SCORED = P;
+export { LISTS, TABLES };
 export const AREAS = ['clear', 'fast', 'proof', 'guardrails', 'measure', 'people'];
 export const STAGES = ['by-hand', 'laptops', 'parallel', 'verify', 'evidence', 'lights-out'];
 export const STATIONS = ['waiting-for-a-clear-spec', 'writing-the-code', 'ci-and-builds', 'testing-and-verification', 'code-review', 'merging', 'release-and-approvals'];
-const ENOUGH_AREAS = 5; // with fewer known areas there is no total
+const ENOUGH_AREAS = 4; // with fewer known areas there is no total
 
 const mean = a => a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length) : null;
 const index = (list, v) => list.includes(v) ? list.indexOf(v) : null;
@@ -27,10 +44,20 @@ function withTotal(r) {
   return { ...r, total: known.length >= ENOUGH_AREAS ? mean(known) : null };
 }
 
+// The points one area gets, one number for each question. "Hard to say" and skipped do not count.
+function points(answers, area) {
+  const one = Object.entries(P).filter(([, s]) => s.area === area).map(([q, s]) => s.points[answers[q]]);
+  const lists = Object.entries(LISTS).filter(([q, s]) => s.area === area && answers[q]).map(([q, s]) => {
+    const have = Array.isArray(answers[q]) ? answers[q] : Object.keys(answers[q]).filter(k => answers[q][k] === 'already');
+    return Math.min(100, have.filter(k => !s.only || s.only.includes(k)).length / s.full * 100);
+  });
+  const tables = Object.entries(TABLES).map(([q, s]) =>
+    mean(Object.entries(answers[q] ?? {}).filter(([row]) => s.rows[row] === area).map(([, v]) => s.points[v]).filter(v => v !== undefined)));
+  return [...one, ...lists, ...tables].filter(v => v !== undefined && v !== null);
+}
+
 export function result(answers) {
-  const areas = AREAS.map(a => mean(Object.entries(P)
-    .filter(([q, s]) => s.area === a && s.points[answers[q]] !== undefined) // "hard to say" and skipped do not count
-    .map(([q, s]) => s.points[answers[q]])));
+  const areas = AREAS.map(a => mean(points(answers, a)));
   return withTotal({
     stage: index(STAGES, answers['stage-now']),
     goal: index(STAGES, answers['stage-2027']),
