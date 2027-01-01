@@ -28,6 +28,7 @@ So you do not install a software factory. You tune the line you have, one constr
 - [The manifesto](/manifesto/) makes the argument.
 - [The Playbook](/playbook/) has the plays that hold up in practice.
 - [Lights Out](/lights-out/) is a simulator where you can try it on a ten-engineer team, or on your own numbers.
+- [The 2027 survey](/survey/) asks how far teams have really come, and gives you a readiness report for yours.
 - [Stories](/stories/) are accounts from teams that have done it.
 - [The glossary](/glossary/) explains the words.
 

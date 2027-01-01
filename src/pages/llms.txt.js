@@ -17,6 +17,7 @@ export function GET({ site }) {
 - [What is a software factory?](${abs('/what-is-a-software-factory')}): the definition, and what it means in practice
 - [Manifesto](${abs('/manifesto')}): seven beliefs and what we refuse
 - [Journey](${abs('/journey')}): six stages from autocomplete to lights out, and the constraint at each
+- [State of the Software Factory 2027](${abs('/survey')}): a free, anonymous survey about AI coding agents in software delivery, with a readiness report. Open until January 31, 2027
 - [Lights Out](${abs('/lights-out')}): a simulator of a delivery line
 
 ## Playbook

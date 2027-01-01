@@ -1,9 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
 import '../../survey/survey.css';
+const description = 'Free 10-minute survey about AI coding agents and software factories. Get a readiness score for your team and three moves for 2027. No name, no sign-in.';
+const url = new URL('/survey/', Astro.site).href;
+const faq = [
+  ['What is a software factory?', 'A delivery line where AI agents do most of the building, testing and shipping, and people decide what gets built and handle exceptions.', ['/what-is-a-software-factory/', 'Read the full definition']],
+  ['Who is the survey for?', 'Everyone who works in software development: engineering leaders, AI leads, developers, platform and DevOps, testing, security and product. You see only the questions that fit your role. You do not need to use AI agents today.'],
+  ['What do I get?', 'A report right after the last question. It shows your stage today, a score in six areas, where work waits, and three moves for 2027. You can share it with a link.'],
+  ['Is it anonymous?', 'We do not ask for your name or your company, and there is no sign-in. Your IP address is kept for a short time, only to stop spam.', ['/privacy/#the-survey', 'What we store']],
+  ['When are the results out?', 'The survey is open until January 31, 2027. The results will be published in February 2027, free for everyone.'],
+];
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', name: 'State of the Software Factory 2027', url, description, inLanguage: 'en', isAccessibleForFree: true,
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="How close is your team to autonomous software?" quiet image="/og-survey.png" description="A 10-minute survey about how software is really shipped in 2027. Get a readiness report for your team: where you stand, what holds you back and three moves. No name and no sign-in.">
-  <div id="survey" class="sv"><noscript>The survey needs JavaScript.</noscript></div>
+<Base title="How close is your team to autonomous software?" fullTitle="State of the Software Factory 2027 | AI coding agents survey" quiet image="/og-survey.png" description={description} extraLd={ld}>
+  {/* Replaced by the survey as soon as the script runs. Search engines and slow phones see this first. */}
+  <div id="survey" class="sv"><section class="intro"><div class="two"><div><p class="kick">State of the Software Factory 2027</p>
+    <h1>Everyone talks about autonomous software. How close are you, really?</h1>
+    <p class="lead">Answer for about 10 minutes and get a readiness report for your team: where you stand, what holds you back and three moves for 2027.</p>
+    <noscript><p>The survey needs JavaScript.</p></noscript></div></div></section></div>
+  <section class="sv-about">
+    <h2>About the survey</h2>
+    <p>AI coding agents write more and more of the code. We want to know what happens to the rest of the work: specs, testing, code review, security, cost and release. The survey asks how far teams have really come on the road from AI-assisted coding to a software factory, and what stops them.</p>
+    <div>{faq.map(([q, a, more]) => <div><h3>{q}</h3><p>{a}{more && <>{' '}<a href={more[0]}>{more[1]}</a></>}</p></div>)}</div>
+  </section>
 </Base>
 <script>
   import { mountSurvey } from '../../survey/survey.js';
