@@ -45,7 +45,7 @@ export function mountSurvey(root, { openReport = code => { location.href = `${pa
       <p class="small">The results will be published for everyone.</p></section>`;
     root.querySelector('#go').onclick = () => {
       if (s?.finished) return openReport(s.report);
-      s = store.begin();
+      s = store.begin(store.channel(location.search));
       const list = mainQuestions(s.answers);
       const at = list.findIndex(q => q.id === s.at);
       if (s.at === 'details') details(); else run(null, Math.max(at, 0));
@@ -55,8 +55,9 @@ export function mountSurvey(root, { openReport = code => { location.href = `${pa
       const b = ev.currentTarget, msg = root.querySelector('#resetmsg');
       if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, start over'; msg.textContent = 'This deletes the answers you gave so far. It cannot be undone.'; return; }
       b.disabled = true;
+      const from = s.from;
       try { await store.forget(); } catch { b.disabled = false; msg.textContent = 'We could not start over. Your answers are still here. Please try again in a minute.'; return; }
-      s = store.begin();
+      s = store.begin(from);
       run(null, 0);
     });
   }

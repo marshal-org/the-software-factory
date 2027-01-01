@@ -30,6 +30,7 @@ You can change your answer at any time with "Cookie settings" at the bottom of e
 The [survey](/survey/) is separate from everything above. Its pages have no analytics at all. It is run by Ofir Makmal, who started this site and is the founder of Marshal, Runlease and Breakwater. It is not commercial, and the results are published for everyone.
 
 - **Your answers** are sent and stored as soon as you give them, even if you stop in the middle. We do not ask for your name or your company, and there is no free text.
+- **The link you came from.** Links to the survey can carry the name of a channel, for example `?from=linkedin`. We store that name with your answers, to see if one channel has too much weight in the results. It is the same for everyone who uses that link.
 - **Your IP address** is stored with a random number, only to find spam and attempts to push the results. We delete it 30 days after the survey closes. We do not use it to find out who you are.
 - **Your email address**, if you ask for the industry report, is stored apart from your answers, with nothing that connects the two. We use it once, to send the report.
 - **In your browser** we keep your answers, so you can continue later. "Start over" on the first page of the survey and "Delete my answers" at the end of your report remove them from your browser and from our database.

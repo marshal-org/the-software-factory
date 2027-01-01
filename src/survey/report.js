@@ -118,7 +118,7 @@ export function mountReport(root, code) {
   const d = describe(r);
   const own = Boolean(s?.finished && s.report === encode(r));
   root.innerHTML = html(r, d) + shareBox(own) + (own ? ownParts(s, d)
-    : `<section class="cta"><h2>How ready is your team?</h2><p>Answer the same questions for about 10 minutes and get your own report. No name and no sign-in.</p><a class="btn" href="${paths.survey}">Get my report</a></section>`) + about;
+    : `<section class="cta"><h2>How ready is your team?</h2><p>Answer the same questions for about 10 minutes and get your own report. No name and no sign-in.</p><a class="btn" href="${paths.survey}?from=shared-report">Get my report</a></section>`) + about;
   document.title = `${d.title}${r.total === null ? '' : `, ${r.total} out of 100`} · The Software Factory`;
 
   const $ = id => root.querySelector('#' + id);
