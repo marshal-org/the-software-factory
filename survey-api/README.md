@@ -59,6 +59,14 @@ This writes `responses.csv`, `answers.csv` and `emails.csv`: everything, exactly
 
 To know which channel people came from, share links such as `/survey/?from=linkedin` (small letters, digits and hyphens, up to 24). The name is in `answers.csv` as the question `source`. No row means a link without a name.
 
+## See the results
+
+```
+npm run results -- --out ~/survey-results.html
+```
+
+This builds one page with findings, groups and every question. It holds counts and averages only. Keep it private until the report is out: a small group can still point to a person.
+
 ## Connect the site
 
 The survey page reads the address of this service from `PUBLIC_SURVEY_API` when the site is built. Set it as a repository variable. It is a public address, not a secret. While it is empty, the page says that the survey opens soon, so nobody can answer when nothing can be saved.
