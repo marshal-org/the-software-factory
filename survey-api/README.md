@@ -57,6 +57,8 @@ npm run export -- --out ~/survey-export
 
 This writes `responses.csv`, `answers.csv` and `emails.csv`: everything, exactly as it was stored. `same_ip` in `responses.csv` says how many people shared one address, so repeated answers are easy to find. Add `--ips` to also get the addresses, and delete that file when the check is done. The tool refuses to write inside this repository.
 
+To know which channel people came from, share links such as `/survey/?from=linkedin` (small letters, digits and hyphens, up to 24). The name is in `answers.csv` as the question `source`. No row means a link without a name.
+
 ## Connect the site
 
 The survey page reads the address of this service from `PUBLIC_SURVEY_API` when the site is built. Set it as a repository variable. It is a public address, not a secret. While it is empty, the page says that the survey opens soon, so nobody can answer when nothing can be saved.

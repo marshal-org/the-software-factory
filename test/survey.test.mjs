@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { QUESTIONS, ROLES, TOPICS } from '../src/survey/questions.js';
 import { describe, topicQuestions } from '../src/survey/report.js';
 import { decode, encode, result, SCORED } from '../src/survey/score.js';
+import * as store from '../src/survey/store.js';
 import { mainQuestions } from '../src/survey/survey.js';
 import { validValue } from '../survey-api/src/index.js';
 
@@ -61,4 +62,17 @@ test('each role gets a survey of a fair length, and only questions for that role
     assert.ok(list.every(q => q.who === 'A' || q.who.includes(role)));
     for (const t of TOPICS) assert.ok(topicQuestions(t, { work }).length <= 5);
   }
+});
+
+test('the channel in the link is sent once, with the first answer, and is not an answer', () => {
+  assert.equal(store.channel('?from=LinkedIn'), 'linkedin');
+  for (const bad of ['', '?from=', '?from=two words', '?from=a@b.co', `?from=${'x'.repeat(25)}`]) assert.equal(store.channel(bad), null, bad);
+  const s = store.begin('linkedin');
+  assert.deepEqual(s.pending, {}, 'nothing is sent before an answer');
+  store.answer('work', 'product');
+  assert.deepEqual(s.pending, { work: 'product', source: 'linkedin' });
+  assert.deepEqual(s.answers, { work: 'product' });
+  delete s.pending.source;
+  store.answer('work', 'security');
+  assert.deepEqual(s.pending, { work: 'security' });
 });

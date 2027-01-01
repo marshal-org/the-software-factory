@@ -16,7 +16,9 @@ export function load() {
   } catch { /* no storage: keep it in memory only */ }
   return memory;
 }
-export function begin() { memory = load() ?? fresh(); save(); return memory; }
+// The channel in a link such as /survey/?from=linkedin. It says which post people came from, not who they are.
+export const channel = search => { const c = new URLSearchParams(search).get('from')?.toLowerCase(); return /^[a-z0-9][a-z0-9-]{0,23}$/.test(c ?? '') ? c : null; };
+export function begin(from = null) { memory = load() ?? { ...fresh(), from }; save(); return memory; }
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch { /* memory only */ } }
 
 let listener = () => {};
@@ -53,6 +55,7 @@ export function answer(question, value) {
   const finish = memory.pending['/finish'];
   delete memory.pending['/finish'];
   memory.pending[question] = value;
+  if (memory.from && !memory.fromSent) { memory.pending.source = memory.from; memory.fromSent = true; } // once, with the first answer
   if (finish) memory.pending['/finish'] = true;
   save(); flush();
 }
