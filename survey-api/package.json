@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "wrangler d1 migrations apply survey --local && wrangler dev",
     "test": "node --test test/*.test.mjs",
-    "export": "node export.mjs"
+    "export": "node export.mjs",
+    "results": "node results.mjs"
   },
   "devDependencies": {
     "wrangler": "4.177.0"
