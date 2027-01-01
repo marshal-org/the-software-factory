@@ -105,7 +105,7 @@ function ownParts(s, d) {
 <div><h2>Your answers</h2><p>They are saved without your name. You can delete them at any time from this browser.</p><button class="btn2" id="del">Delete my answers</button><p id="delmsg" role="status"></p></div></section>`;
 }
 
-const about = `<details class="about"><summary>How the score works</summary><p>Ten questions count. Each answer gives 0 to 100 points, each area is the average of its answers, and the score is the average of the areas. "Hard to say" and skipped questions do not count. This is a self-assessment. The points are our judgment, not a proven model, and <a href="https://github.com/marshal-org/the-software-factory/blob/main/src/survey/score.js">anyone can read and question them</a>.</p></details>`;
+const about = `<details class="about"><summary>How the score works</summary><p>Up to 18 questions count, depending on your role. They cover six areas: clear work, a fast line, proof, guardrails, measurement and people. Each answer gives 0 to 100 points, each area is the average of its answers, and the score is the average of the areas. "Hard to say" and skipped questions do not count, and with fewer than four known areas there is no total. Your stage, your plan for 2027 and where work waits are shown next to the score, but do not change it. This is a self-assessment. The points are our judgment, not a proven model, and <a href="https://github.com/marshal-org/the-software-factory/blob/main/src/survey/score.js">anyone can read and question them</a>.</p></details>`;
 
 export const paths = { survey: '/survey/', topic: id => `/survey/#topic-${id}`, report: () => location.origin + '/survey/report/' };
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { QUESTIONS, ROLES, TOPICS } from '../src/survey/questions.js';
 import { describe, topicQuestions } from '../src/survey/report.js';
-import { decode, encode, result, SCORED } from '../src/survey/score.js';
+import { AREAS, decode, encode, LISTS, result, SCORED, TABLES } from '../src/survey/score.js';
 import * as store from '../src/survey/store.js';
 import { mainQuestions } from '../src/survey/survey.js';
 import { validValue } from '../survey-api/src/index.js';
@@ -25,6 +25,37 @@ test('every scored answer exists in the survey, and every option is scored or le
   for (const [id, s] of Object.entries(SCORED)) {
     const options = byId[id].type === 'scale' ? ['1', '2', '3', '4', '5'] : byId[id].options.map(o => o[0]);
     assert.deepEqual(options.filter(o => !out.has(o)).sort(), Object.keys(s.points).sort(), id);
+  }
+});
+
+test('lists and tables in the score use real options and areas', () => {
+  for (const [id, s] of Object.entries(LISTS)) { assert.ok(AREAS.includes(s.area)); for (const c of s.only ?? []) assert.ok(byId[id].options.some(o => o[0] === c), c); }
+  for (const [id, s] of Object.entries(TABLES)) {
+    const q = byId[id], rows = (q.rows ?? q.options).map(o => o[0]), values = q.rows ? q.options.map(o => o[0]) : ['already', 'next'];
+    for (const [row, area] of Object.entries(s.rows)) assert.ok(rows.includes(row) && AREAS.includes(area), row);
+    for (const v of Object.keys(s.points)) assert.ok(values.includes(v), v);
+  }
+  assert.ok([SCORED, LISTS, TABLES].every(x => Object.keys(x).every(id => byId[id].core)), 'only main questions count');
+  assert.equal([SCORED, LISTS, TABLES].flatMap(Object.keys).length, 18, 'the report says 18');
+});
+
+test('points from lists and tables', () => {
+  const at = (a, area) => result(a).areas[AREAS.indexOf(area)];
+  assert.equal(at({ 'merge-evidence': { 'passing-tests': 'already', 'security-scan': 'already', 'easy-rollback': 'next' } }, 'proof'), 50);
+  assert.equal(at({ 'merge-evidence': { 'nothing-would': 'nothing-would' } }, 'proof'), 0);
+  assert.equal(at({ metrics: ['lead-time', 'story-points'] }, 'measure'), 33);
+  assert.equal(at({ metrics: ['we-do-not-measure'] }, 'measure'), 0);
+  const steps = { 'step-automation': { spec: 'people', testing: 'agents-alone', review: 'agents-a-person-approves', merge: 'hard-to-say', code: 'agents-alone' } };
+  assert.deepEqual(result(steps).areas, [0, null, 84, null, null, null]);
+  assert.equal(at({ unlock: { 'faster-ci': 'already', 'continuous-deployment': 'next' } }, 'fast'), 63);
+});
+
+test('product and security people can get a total', () => {
+  for (const work of ['product', 'security', 'testing-and-quality', 'building-software']) {
+    const asked = new Set(mainQuestions({ work }).map(q => q.id));
+    const best = Object.fromEntries(Object.entries(SCORED).filter(([id]) => asked.has(id)).map(([id, s]) => [id, Object.keys(s.points).find(k => s.points[k] === 100)]));
+    if (asked.has('merge-evidence')) best['merge-evidence'] = { 'passing-tests': 'already' };
+    assert.ok(result(best).total > 0, work);
   }
 });
 
